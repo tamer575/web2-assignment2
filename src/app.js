@@ -1,9 +1,15 @@
 const express = require('express');
 const songsRoutes = require('./routes/songs.routes');
+const requestId = require('./middleware/requestId');
+const logger = require('./middleware/logger');
 const wrongMethod = require('./middleware/wrongMethod');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
+app.use(requestId);
+app.use(logger);
 app.use(express.json());
 
 app
@@ -30,5 +36,8 @@ app
   .all(wrongMethod('GET'));
 
 app.use('/api/songs', songsRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
