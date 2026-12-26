@@ -1,7 +1,4 @@
-// Создаёт и настраивает приложение Express.
 const express = require('express');
-
-const BASE = '/api/songs';
 
 const app = express();
 
@@ -16,12 +13,12 @@ app.get('/', (req, res) => {
       resource: 'songs',
       endpoints: [
         'GET /',
-        `GET ${BASE}`,
-        `GET ${BASE}/:id`,
-        `POST ${BASE}`,
-        `PUT ${BASE}/:id`,
-        `PATCH ${BASE}/:id`,
-        `DELETE ${BASE}/:id`,
+        'GET /api/songs',
+        'GET /api/songs/:id',
+        'POST /api/songs',
+        'PUT /api/songs/:id',
+        'PATCH /api/songs/:id',
+        'DELETE /api/songs/:id',
       ],
     },
   });
